@@ -2,9 +2,8 @@ FROM php:8.5-apache
 
 RUN apt-get update && apt-get install -y \
     git unzip zip curl libzip-dev libicu-dev \
-    sqlite3 libsqlite3-dev \
     && docker-php-ext-install \
-    pdo_sqlite bcmath intl zip opcache \
+    bcmath intl zip opcache \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
