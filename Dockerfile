@@ -1,12 +1,9 @@
-FROM php:8.5-apache
+FROM php:8.4-apache
 
 RUN apt-get update && apt-get install -y \
-    git unzip zip curl libzip-dev libicu-dev \
-    && docker-php-ext-install \
-    bcmath intl zip opcache \
+    unzip \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
-
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY --from=node:22 /usr/local/bin/node /usr/local/bin/node
 COPY --from=node:22 /usr/local/lib/node_modules /usr/local/lib/node_modules
